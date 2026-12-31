@@ -29,8 +29,11 @@ form.addEventListener("submit", (event) => {
     `Duration: ${duration}`,
     `Price: ${prices[service][duration]}`,
     `Date: ${data.get("date")}`,
-    `Time: ${data.get("time")}`,
-    "",
+`Time: ${data.get("time")}`,
+`Location: ${data.get("location")}`,
+`Landmark: ${data.get("landmark")}`,
+"",
+"Please confirm my booking."
     "Please confirm my booking."
   ].join("\n");
 
