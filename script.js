@@ -1,14 +1,44 @@
-// Add a dedicated, adult-managed ONSA business WhatsApp number here after it is confirmed.
-const ONSA_WHATSAPP_NUMBER = "";
+const ONSA_WHATSAPP_NUMBER = "919507197094";
+
 const form = document.getElementById("bookingForm");
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (!ONSA_WHATSAPP_NUMBER) {
-    document.getElementById("formNote").textContent =
-      "Booking contact is not active yet. The ONSA team must add its dedicated business WhatsApp number.";
-    return;
-  }
+
   const data = new FormData(form);
-  const message = `ONSA booking request\nName: ${data.get("name")}\nExperience: ${data.get("service")}\nDuration: ${data.get("duration")}\nDate: ${data.get("date")}\nTime: ${data.get("time")}\nPlease confirm availability.`;
-  window.open(`https://wa.me/${ONSA_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+
+  const prices = {
+    "ONSA Calm": {
+      "1 hour": "₹999",
+      "2 hours": "₹1,299"
+    },
+    "ONSA Signature": {
+      "1 hour": "₹1,499",
+      "2 hours": "₹1,999"
+    }
+  };
+
+  const service = data.get("service");
+  const duration = data.get("duration");
+
+  const message = [
+    "Hello ONSA! I want to request a booking.",
+    "",
+    `Name: ${data.get("name")}`,
+    `Service: ${service}`,
+    `Duration: ${duration}`,
+    `Price: ${prices[service][duration]}`,
+    `Date: ${data.get("date")}`,
+    `Time: ${data.get("time")}`,
+    "",
+    "Please confirm my booking."
+  ].join("\n");
+
+  const url =
+    "https://wa.me/" +
+    ONSA_WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.location.href = url;
 });
